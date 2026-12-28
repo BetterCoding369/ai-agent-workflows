@@ -12,6 +12,10 @@ New here? Grab my free **[1-Page AI Guide](https://beacons.ai/kennethyoungbuilds
 |---|---|---|
 | [**Freefall Setup Guide**](./freefall-setup/) | Comment **OPEN** | Install Freefall, the free open-source AI agent that controls your screen and apps when you talk to it, and get your first task done in minutes. |
 | [**Test-Your-App-Idea Checklist**](./app-idea-checklist/) | Comment **CHECKLIST** | A 3-step checklist with fill-in templates to find out if people want (and would pay for) an app idea before you write any code. |
+| [**11 Free AI Skills for Your Instagram**](./instagram-skills-gram/) | Comment **GRAM** | Eleven skills that help you find ideas, write Reels and captions, plan your week, and draft comments, replies, and DMs in your own voice. |
+| [**Remove Your Personal Info from People-Search Sites**](./footprint-removal/) | Comment **FOOTPRINT** | Four prompts, used in order, to find listings, write removal requests, submit them with your approval, and check weekly. |
+| [**Free Effects Skill for Claude Code**](./claude-effects-skill/) | Comment **EFFECTS** | Seven one-command effects for talking-head clips: spotlight, orbit, glass panels, checklist, timeline, match cut, and phone-style switches. |
+| [**5 Claude Connectors, Matched to the Job**](./claude-connectors-post/) | Comment **POST** | Setup for Composio, Playwright, PostHog, Firecrawl, and Perplexity, and how to pick one. |
 
 ## How to use a resource
 

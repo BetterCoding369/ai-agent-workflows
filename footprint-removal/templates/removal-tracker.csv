@@ -1,0 +1,2 @@
+site,listing_url,what_it_shows,removal_page,removal_method,request_sent_date,confirmation_clicked,status,last_checked,follow_up_date,notes
+example-people-search.com,https://example-people-search.com/listing,City and age range,https://example-people-search.com/opt-out,online form,2026-12-28,yes,waiting,2026-12-28,2027-01-04,Example row - delete me
