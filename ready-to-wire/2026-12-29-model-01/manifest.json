@@ -14,7 +14,7 @@
       "keyword": "MODEL",
       "owner_bot": "Studio",
       "target_post_date": "2026-12-29",
-      "status": "ready_to_wire",
+      "status": "wired",
       "email_sequence_slot": "free_resource_only",
       "resource_folder": "free-uncensored-models-guide",
       "versions": [
@@ -28,7 +28,7 @@
             "cover": "content-factory/batch-2026-12-29/model-01/out/model-01-cover-DRAFT.png",
             "resource_folder": "free-uncensored-models-guide"
           },
-          "status": "ready_to_wire",
+          "status": "wired",
           "email_sequence_slot": "free_resource_only",
           "owner_bot": "Studio",
           "target_post_date": "2026-12-29"
@@ -43,7 +43,7 @@
             "cover": "content-factory/batch-2026-12-29/model-01/out/model-01-cover-DRAFT.png",
             "resource_folder": "free-uncensored-models-guide"
           },
-          "status": "ready_to_wire",
+          "status": "wired",
           "email_sequence_slot": "free_resource_only",
           "owner_bot": "Studio",
           "target_post_date": "2026-12-29"
