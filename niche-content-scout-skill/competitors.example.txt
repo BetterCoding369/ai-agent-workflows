@@ -1,0 +1,4 @@
+# One public account handle or profile URL per line
+# Example:
+# @example_creator_1
+# @example_creator_2
