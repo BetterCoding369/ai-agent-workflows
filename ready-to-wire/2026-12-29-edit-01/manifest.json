@@ -1,0 +1,54 @@
+{
+  "schema_type": "batch_manifest",
+  "batch_date": "2026-12-28",
+  "target_post_date": "2026-12-29",
+  "day_prior_cutoff_et": "18:00",
+  "daily_target_count": 1,
+  "allocation": {
+    "Scout": 1,
+    "Studio": 0
+  },
+  "creatives": [
+    {
+      "creative_id": "edit-01",
+      "keyword": "EDIT",
+      "owner_bot": "Scout",
+      "target_post_date": "2026-12-29",
+      "status": "ready_to_wire",
+      "email_sequence_slot": "free_resource_only",
+      "resource_folder": "ai-video-editor-agent",
+      "versions": [
+        {
+          "schema_type": "sidecar",
+          "creative_id": "edit-01",
+          "keyword": "EDIT",
+          "platform_version": "IG-FB",
+          "file_paths": {
+            "video": "content-factory/batch-2026-12-29/edit-01/out/edit-01-IG-FB-DRAFT.mp4",
+            "cover": "content-factory/batch-2026-12-29/edit-01/out/edit-01-cover-DRAFT.png",
+            "resource_folder": "ai-video-editor-agent"
+          },
+          "status": "ready_to_wire",
+          "email_sequence_slot": "free_resource_only",
+          "owner_bot": "Scout",
+          "target_post_date": "2026-12-29"
+        },
+        {
+          "schema_type": "sidecar",
+          "creative_id": "edit-01",
+          "keyword": "EDIT",
+          "platform_version": "TT-X-YT",
+          "file_paths": {
+            "video": "content-factory/batch-2026-12-29/edit-01/out/edit-01-TT-X-YT-DRAFT.mp4",
+            "cover": "content-factory/batch-2026-12-29/edit-01/out/edit-01-cover-DRAFT.png",
+            "resource_folder": "ai-video-editor-agent"
+          },
+          "status": "ready_to_wire",
+          "email_sequence_slot": "free_resource_only",
+          "owner_bot": "Scout",
+          "target_post_date": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}
