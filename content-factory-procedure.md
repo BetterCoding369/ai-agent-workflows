@@ -12,9 +12,9 @@ This doc turns that manual work into repeatable steps for an automated content f
 ## Overview
 
 - **Stage 1, Sourcing and demand ranking:** collect public reels from Nick Saraev, Jason Cooperson and David Ho, transcribe them, and rank ideas by comment demand. Scripts exist and run on demand. Not scheduled yet.
-- **Stage 2, Original remix scripting:** write a new script for each chosen topic with a new hook, wording and structure, plus two endings. Done by hand today. The rule is set; no reusable skill is saved yet.
-- **Stage 3, Avatar render and word-level transcription:** render Ken's HeyGen Avatar III and get word timestamps with faster-whisper. The scripts are automated; starting each run is manual.
-- **Stage 4, 50/50 split-screen build and dual-platform compositing:** build animation on top, avatar below, word captions on the split line, and output two platform versions plus a real-frame cover. The render and compositing are scripted; each top animation is still hand-coded per video.
+- **Stage 2, Original remix scripting:** write a new script for each chosen topic with a new hook, wording and structure, plus two endings. Done by hand today. Being turned into the reusable skill `personal-brand-remix-script`.
+- **Stage 3, Avatar render and word-level transcription:** render Ken's HeyGen Avatar III and get word timestamps with faster-whisper. The scripts are automated; starting each run is manual. Part of the reusable skill `split-screen-video-factory`.
+- **Stage 4, 50/50 split-screen build and dual-platform compositing:** build animation on top, avatar below, word captions on the split line, and output two platform versions plus a real-frame cover. The render and compositing are scripted; each top animation is still hand-coded per video. Being turned into the reusable skill `split-screen-video-factory`.
 - **Stage 5, Free resource folder and delivery email:** one GitHub folder per keyword with a README, a SKILL.md and working files, plus a delivery email draft. Built on demand and published after Ken approves.
 - **Stage 6, Delivery and publishing prep:** Google Drive handoff, captions, covers and YouTube titles. Manual today; Ken posts the first four himself. Ferryman auto-posting is planned but not wired.
 
@@ -86,6 +86,8 @@ This doc turns that manual work into repeatable steps for an automated content f
 
 ## Stage 2: Original Remix Scripting
 
+**Reusable skill:** `personal-brand-remix-script` (in progress). It packages this stage: original remix scripting from creator transcripts with a new hook, wording and structure, plus the two CTA endings.
+
 **What happened:** Video 1 was built first as a style prototype and copied David's edit scene by scene. When Ken checked the scripts, Video 1 and the first draft of Video 2 were too close to the originals. Ken set the standing rule: every remix needs a new hook, wording and structure. Videos 2-4 were then rewritten as original remixes. Video 1 was left as it was, at Ken's choice.
 
 ### Step 2.1: Study the source
@@ -110,7 +112,7 @@ This doc turns that manual work into repeatable steps for an automated content f
   6. Compare the draft against the source transcript. If lines or structure are close, rewrite.
   7. Save as `script-remix-DRAFT.md`.
 - **Outputs:** One DRAFT script per video. Final lengths were about 47-52 seconds per version.
-- **Automation status:** Manual (agent-written, Ken-reviewed). **Bridge:** save a reusable remix-script skill with the rule, the checks, and examples from Videos 2-4, so each script is produced and checked the same way. The Instagram skill post Ken shared earlier was kept as a reference only.
+- **Automation status:** Manual (agent-written, Ken-reviewed). **Bridge:** the `personal-brand-remix-script` skill, with the rule, the checks, and examples from Videos 2-4, so each script is produced and checked the same way. The Instagram skill post Ken shared earlier was kept as a reference only.
 
 ### Step 2.3: Write the two endings
 
@@ -125,6 +127,8 @@ This doc turns that manual work into repeatable steps for an automated content f
 ---
 
 ## Stage 3: Avatar Render and Word-Level Transcription
+
+**Reusable skill:** `split-screen-video-factory` (in progress). It packages this stage together with Stage 4: the 50/50 split-screen HeyGen Avatar III render, Whisper word timestamps, Playwright HTML/SVG top animation, FFmpeg dual-platform compositing, and the real-frame cover.
 
 ### Step 3.1: Render the avatar clips in HeyGen
 
@@ -154,6 +158,8 @@ This doc turns that manual work into repeatable steps for an automated content f
 ---
 
 ## Stage 4: 50/50 Split-Screen Animation Build and Dual-Platform Compositing
+
+**Reusable skill:** `split-screen-video-factory` (in progress). See the Reusable Skills section below.
 
 **What happened:** Ken asked for David's elegant, professional edit style instead of the earlier childish blue sky-and-stars look, and for a 50/50 split so Instagram and TikTok captions at the bottom don't cover his face. Build animation goes on top, Ken's avatar below.
 
@@ -305,6 +311,15 @@ This doc turns that manual work into repeatable steps for an automated content f
 
 ---
 
+## Reusable Skills
+
+The two manual workflows behind this pipeline are being turned into reusable skills, so each run follows the same steps:
+
+- **`personal-brand-remix-script`** covers Stage 2. Input: the source creator's transcript, caption and topic brief. Output: an original remix script with a new hook, wording and structure, plus the two CTA endings (Instagram/Facebook comment ending and TikTok/X/YouTube Shorts Beacons ending). It includes the originality check against the source.
+- **`split-screen-video-factory`** covers Stages 3 and 4. Input: the approved remix script. Output: the HeyGen Avatar III clips, Whisper word timestamps, the 50/50 split-screen video (build animation on top, avatar below, captions on the split line) in both platform versions, and a real-frame cover.
+
+Neither skill file was found on the box when this doc was updated, so treat both as in progress until they are saved and tested.
+
 ## End-to-End Orchestration
 
 - Today each stage is started by hand, and files move between stages by folder.
@@ -316,9 +331,9 @@ This doc turns that manual work into repeatable steps for an automated content f
 ## Automation Summary
 
 - **Stage 1, Sourcing:** scripts work on demand. Needs a schedule and a place to store results.
-- **Stage 2, Remix scripting:** manual. Needs a saved remix-script skill with the originality check.
-- **Stage 3, Avatar and transcription:** automated once started. Needs one shared runner with the spend cap.
-- **Stage 4, Split-screen and platform versions:** compositing and both versions are automated; top animations are hand-coded. Needs a scene template library driven by JSON.
+- **Stage 2, Remix scripting:** manual. Being packaged as the `personal-brand-remix-script` skill with the originality check.
+- **Stage 3, Avatar and transcription:** automated once started. Being packaged in the `split-screen-video-factory` skill, with one shared runner and the spend cap.
+- **Stage 4, Split-screen and platform versions:** compositing and both versions are automated; top animations are hand-coded. Being packaged in the `split-screen-video-factory` skill; full automation still needs a scene template library driven by JSON.
 - **Stage 5, Resources and emails:** built on demand, published after approval. Needs templates, tests and a review pull request.
 - **Stage 6, Delivery:** manual Drive handoff and manual posting. Needs the Ferryman bridge with `dryRun` and Ken's approval gate.
 - **Orchestration:** not connected. Needs a scheduled routine or GitHub Actions.
