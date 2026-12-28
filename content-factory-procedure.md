@@ -335,15 +335,15 @@ Both skills are currently saved on Personal Brand and should be moved to the sha
 - **Shared handoff point (GitHub):**
   - Neither side reaches across into the other's runtime. Scout and Studio write resource folders and pipeline artifacts to GitHub; Claude reads those repo folders and keywords to wire the backend and email sequences.
 
-### Workload Allocation
+### Workload Allocation (Day-Prior Model)
 
-Sourcing alone is lightweight compared to scripting, building resources, and rendering videos, so locking one bot to sourcing creates a bottleneck on the other. Instead, Scout and Studio share the full Grok Bot workload evenly:
+The pipeline runs on a **generate-today, post-tomorrow** cadence rather than mid-day parallel execution, so tomorrow's full slate is finished and verified before posting windows open:
 
-- **Balanced batch split:** Personal Brand divides each daily batch of creatives evenly across Scout and Studio (for example, splitting 50 daily creatives roughly 25/25), with each bot carrying its assigned creatives end to end from remix script through free resource, dual-platform render, and delivery prep.
-- **Parallel source-queue feed:** Scout also runs scheduled sourcing sweeps in parallel to keep the ranked idea queue topped up; on heavy sourcing runs, Personal Brand shifts a few creatives to Studio so total workload stays balanced.
-- **No duplicate claims:** Each creative gets one job ID / keyword owner in the queue before work starts so Scout and Studio never render or commit the same creative twice.
-- **Dynamic rebalance:** If one bot hits a retry or long render, Personal Brand routes the next queued creative to the free bot.
-- **To finalize next:** Exact queue format in GitHub, trigger rules at each handoff boundary, and completion notifications back to Personal Brand.
+- **Day-prior generation (shared Scout + Studio pool):** All production for tomorrow's slate — remix scripting, free resource folders, HeyGen Avatar III renders, 50/50 split-screen animations, dual-platform MP4s, real-frame covers, captions, and titles — finishes the day before. Personal Brand splits the daily batch evenly across Scout and Studio (for example, 25 creatives each out of 50), with one owner per job ID so nothing is duplicated.
+- **Next-day scheduling and posting:** The next day, one bot schedules and posts the ready queue on time (via Ferryman once built, keeping Ken's approval gate) while the pool focuses on generating the following day's batch.
+- **Light background sourcing:** Sourcing and demand ranking for the day after next runs in parallel as a lightweight background task so the ranked idea queue stays stocked a day ahead without bottlenecking production.
+- **Dynamic rebalance:** If either bot hits a retry or slow render during the day-prior build, Personal Brand shifts the next queued creative to the free bot so the full batch finishes before tomorrow.
+- **To finalize next:** Exact queue format in GitHub, cutoff time for the day-prior batch, trigger rules at each handoff boundary, and completion notifications back to Personal Brand.
 
 ## End-to-End Orchestration
 
