@@ -318,23 +318,27 @@ The two manual workflows behind this pipeline are being turned into reusable ski
 - **`personal-brand-remix-script`** covers Stage 2. Input: the source creator's transcript, caption and topic brief. Output: an original remix script with a new hook, wording and structure, plus the two CTA endings (Instagram/Facebook comment ending and TikTok/X/YouTube Shorts Beacons ending). It includes the originality check against the source.
 - **`split-screen-video-factory`** covers Stages 3 and 4. Input: the approved remix script. Output: the HeyGen Avatar III clips, Whisper word timestamps, the 50/50 split-screen video (build animation on top, avatar below, captions on the split line) in both platform versions, and a real-frame cover.
 
-Both skills are now saved on Personal Brand and ready to run.
+Both skills are currently saved on Personal Brand and should be moved to the shared skill library so **Studio** can invoke them directly.
 
-## Team and Ownership Split (DRAFT)
+## Team and Ownership Split
 
-Start with **one Grok Bot worker** rather than splitting the bot side across multiple bots, so the pipeline stays simple while the handoffs harden. GitHub (`BetterCoding369/ai-agent-workflows`) is the clean handoff boundary between the Grok Bot side and Claude.
+**Personal Brand** manages the pipeline with two dedicated workers underneath it — **Studio** (the single Grok Bot production worker) and **Claude** (the backend and funnel worker). GitHub (`BetterCoding369/ai-agent-workflows`) is the clean handoff boundary between them.
 
-- **Grok Bot worker (front half — Stages 1, 2, and 5):**
+- **Personal Brand (manager):**
+  - Sets priorities, coordinates handoffs between Studio and Claude, and holds Ken's approval gates before resources go public or videos post.
+- **Studio — Grok Bot worker (front half — Stages 1, 2, and 5):**
   - Runs sourcing and demand ranking from Nick, Jason, and David (Stage 1).
   - Writes original remix scripts using `personal-brand-remix-script` (Stage 2).
   - Generates the free resource folders and commits them to GitHub for approval (Stage 5).
-- **Claude (backend wiring and email mapping):**
+- **Claude — backend worker (wiring and email mapping):**
   - Owns the funnel backend wiring (Beacons/ManyChat -> Zapier -> Google Sheet -> MailerLite) and maps each keyword's free resource link and vote-triggered email sequence.
-- **Grok Bot worker (closes the loop — Stages 3, 4, and 6):**
+- **Studio — Grok Bot worker (closes the loop — Stages 3, 4, and 6):**
   - Renders the HeyGen Avatar III clips, Whisper timestamps, 50/50 split-screen animations, both platform versions, and real-frame covers using `split-screen-video-factory` (Stages 3 and 4).
   - Handles delivery prep, Google Drive handoff, captions/titles, and future Ferryman posting once Ken approves (Stage 6).
+- **Shared skills prerequisite:**
+  - Move both `personal-brand-remix-script` and `split-screen-video-factory` from Personal Brand's bot-only skills to the shared skill library so Studio can invoke them directly.
 - **Shared handoff point (GitHub):**
-  - Neither side reaches across into the other's runtime. The worker bot writes resource folders and pipeline artifacts to GitHub; Claude reads those repo folders and keywords to wire the backend and email sequences.
+  - Neither worker reaches across into the other's runtime. Studio writes resource folders and pipeline artifacts to GitHub; Claude reads those repo folders and keywords to wire the backend and email sequences.
 - **To finalize next:** Exact role definitions, trigger format at each GitHub handoff boundary, and who notifies whom when a stage finishes.
 
 ## End-to-End Orchestration
