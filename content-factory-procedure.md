@@ -345,6 +345,14 @@ The pipeline runs on a **generate-today, post-tomorrow** cadence rather than mid
 - **Dynamic rebalance:** If either bot hits a retry or slow render during the day-prior build, Personal Brand shifts the next queued creative to the free bot so the full batch finishes before tomorrow.
 - **To finalize next:** Exact queue format in GitHub, cutoff time for the day-prior batch, trigger rules at each handoff boundary, and completion notifications back to Personal Brand.
 
+### Claude Handoff Mechanism
+
+Scout, Studio, and Claude never message each other directly in real time. All coordination happens asynchronously through a three-piece contract in `BetterCoding369/ai-agent-workflows`:
+
+1. **Fixed `ready-to-wire/` directory:** Every finished day-prior batch from Scout or Studio lands in a fixed repo folder (for example, `ready-to-wire/YYYY-MM-DD/`).
+2. **Batch manifest file (`manifest.json`):** Each batch folder includes a manifest listing every creative, its target keyword, its free resource folder path, both platform file paths (`IG-FB` and `TT-X-YT`), and which email-sequence slot it belongs to.
+3. **Automated watch on Claude's side:** Claude's automation watches `ready-to-wire/` through a GitHub webhook or scheduled pull. As soon as a new manifest appears, Claude wires the batch into the backend — MailerLite email-sequence triggers, Beacons/Zapier keyword links, and related funnel plumbing — without any live bot-to-Claude messaging.
+
 ## End-to-End Orchestration
 
 - Today each stage is started by hand, and files move between stages by folder.
