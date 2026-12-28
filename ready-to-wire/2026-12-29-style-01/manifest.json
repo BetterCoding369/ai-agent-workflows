@@ -14,7 +14,7 @@
       "keyword": "STYLE",
       "owner_bot": "Studio",
       "target_post_date": "2026-12-29",
-      "status": "ready_to_wire",
+      "status": "wired",
       "email_sequence_slot": "free_resource_only",
       "resource_folder": "editing-style-skill",
       "versions": [
@@ -28,7 +28,7 @@
             "cover": "content-factory/dry-run-2026-12-29/style-01/out/style-01-cover-DRAFT.png",
             "resource_folder": "editing-style-skill"
           },
-          "status": "ready_to_wire",
+          "status": "wired",
           "email_sequence_slot": "free_resource_only",
           "owner_bot": "Studio",
           "target_post_date": "2026-12-29"
@@ -43,7 +43,7 @@
             "cover": "content-factory/dry-run-2026-12-29/style-01/out/style-01-cover-DRAFT.png",
             "resource_folder": "editing-style-skill"
           },
-          "status": "ready_to_wire",
+          "status": "wired",
           "email_sequence_slot": "free_resource_only",
           "owner_bot": "Studio",
           "target_post_date": "2026-12-29"
