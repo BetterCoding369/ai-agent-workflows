@@ -318,7 +318,7 @@ The two manual workflows behind this pipeline are being turned into reusable ski
 - **`personal-brand-remix-script`** covers Stage 2. Input: the source creator's transcript, caption and topic brief. Output: an original remix script with a new hook, wording and structure, plus the two CTA endings (Instagram/Facebook comment ending and TikTok/X/YouTube Shorts Beacons ending). It includes the originality check against the source.
 - **`split-screen-video-factory`** covers Stages 3 and 4. Input: the approved remix script. Output: the HeyGen Avatar III clips, Whisper word timestamps, the 50/50 split-screen video (build animation on top, avatar below, captions on the split line) in both platform versions, and a real-frame cover.
 
-Both skills are currently saved on Personal Brand and should be moved to the shared skill library so **Scout** and **Studio** can both invoke them directly.
+Both skills are now live in Grok Bot's native **shared skill library** (`scope: user`), so **Personal Brand**, **Scout**, and **Studio** can all discover and invoke them directly by name.
 
 ## Team and Ownership Split
 
@@ -330,8 +330,8 @@ Both skills are currently saved on Personal Brand and should be moved to the sha
   - Not fixed-role bots. Both Scout and Studio execute the full Grok Bot pipeline: sourcing and demand ranking (Stage 1), original remix scripting via `personal-brand-remix-script` (Stage 2), 50/50 split-screen rendering and dual platform versions via `split-screen-video-factory` (Stages 3 and 4), free resource folder generation (Stage 5), and delivery prep / future Ferryman posting after approval (Stage 6).
 - **Claude — backend worker (wiring and email mapping):**
   - Owns the funnel backend wiring (Beacons/ManyChat -> Zapier -> Google Sheet -> MailerLite), sends Ken the daily morning keyword-drop report, and wires the 3-day email sequence only for keywords Ken manually selects.
-- **Shared skills prerequisite:**
-  - Move both `personal-brand-remix-script` and `split-screen-video-factory` from Personal Brand's bot-only skills to the shared skill library so both Scout and Studio can invoke them directly.
+- **Shared skills (live):**
+  - Both `personal-brand-remix-script` and `split-screen-video-factory` are live in Grok Bot's native shared skill library, directly invocable by Personal Brand, Scout, and Studio.
 - **Shared handoff point (GitHub):**
   - Neither side reaches across into the other's runtime. Scout and Studio write resource folders and pipeline artifacts to GitHub; Claude reads those repo folders and keywords to wire the backend and email sequences.
 
@@ -339,7 +339,7 @@ Both skills are currently saved on Personal Brand and should be moved to the sha
 
 The pipeline runs on a **generate-today, post-tomorrow** cadence rather than mid-day parallel execution, so tomorrow's full slate is finished and verified before posting windows open:
 
-- **Day-prior generation (dynamic equal-split pool):** All production for tomorrow's slate — remix scripting, free resource folders, HeyGen Avatar III renders, 50/50 split-screen animations, dual-platform MP4s, real-frame covers, captions, and titles — finishes the day before. Personal Brand sets the daily target count (whether 8, 16, 32, 50, or any other size) and recalculates an equal 50/50 split between Scout and Studio each day rather than fixing a hardcoded count per bot, with one owner per job ID so nothing is duplicated.
+- **Day-prior generation (dynamic equal-split pool, 6:00 PM ET cutoff):** All production for tomorrow's slate — remix scripting, free resource folders, HeyGen Avatar III renders, 50/50 split-screen animations, dual-platform MP4s, real-frame covers, captions, and titles — finishes the day before by the default **6:00 PM ET (`18:00`) day-prior cutoff** (`day_prior_cutoff_et`). Personal Brand sets the daily target count (whether 8, 16, 32, 50, or any other size) and recalculates an equal 50/50 split between Scout and Studio each day rather than fixing a hardcoded count per bot, with one owner per job ID so nothing is duplicated.
 - **Next-day scheduling and posting:** The next day, one bot schedules and posts the ready queue on time (via Ferryman once built, keeping Ken's approval gate) while the pool focuses on generating the following day's batch.
 - **Light background sourcing:** Sourcing and demand ranking for the day after next runs in parallel as a lightweight background task so the ranked idea queue stays stocked a day ahead without bottlenecking production.
 - **Dynamic rebalance:** If either bot hits a retry or slow render during the day-prior build, Personal Brand shifts the next queued creative to the free bot so the full batch finishes before tomorrow.
@@ -350,8 +350,8 @@ The pipeline runs on a **generate-today, post-tomorrow** cadence rather than mid
 Scout, Studio, and Claude never message each other directly in real time. All coordination happens asynchronously through a three-piece contract in `BetterCoding369/ai-agent-workflows`:
 
 1. **Fixed `ready-to-wire/` directory:** Every finished day-prior batch from Scout or Studio lands in a fixed repo folder (for example, `ready-to-wire/YYYY-MM-DD/`).
-2. **Batch manifest file (`manifest.json`):** Each batch folder includes a manifest listing every creative, its target keyword, its free resource folder path, both platform file paths (`IG-FB` and `TT-X-YT`), and which email-sequence slot it belongs to.
-3. **Automated watch on Claude's side:** Claude's automation watches `ready-to-wire/` through a GitHub webhook or scheduled pull. As soon as a new manifest appears, Claude wires the batch into the backend — MailerLite email-sequence triggers, Beacons/Zapier keyword links, and related funnel plumbing — without any live bot-to-Claude messaging.
+2. **Batch manifest file (`manifest.json`) & per-video sidecars:** Each batch folder includes a `manifest.json` validated against [`ready-to-wire/manifest.schema.json`](./ready-to-wire/manifest.schema.json) (and every rendered video has a matching `<video-basename>.json` sidecar beside it) listing each creative, its target keyword, its free resource folder path, both platform file paths (`IG-FB` and `TT-X-YT`), `status`, `owner_bot`, `target_post_date`, and `email_sequence_slot`.
+3. **Automated watch on Claude's side:** Claude's automation watches `ready-to-wire/` through a GitHub webhook or scheduled pull per [`ready-to-wire/CLAUDE_WATCHER_SPEC.md`](./ready-to-wire/CLAUDE_WATCHER_SPEC.md). As soon as a new manifest appears, Claude wires the batch into the backend — MailerLite email-sequence triggers, Beacons/Zapier keyword links, and the daily morning keyword-drop report — without any live bot-to-Claude messaging.
 
 ### Winner Selection: Morning-Report Model (Temporary Plan)
 

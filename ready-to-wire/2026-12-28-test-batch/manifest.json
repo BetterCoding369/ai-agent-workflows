@@ -1,0 +1,177 @@
+{
+  "schema_type": "batch_manifest",
+  "batch_date": "2026-12-28",
+  "target_post_date": "2026-12-29",
+  "day_prior_cutoff_et": "18:00",
+  "daily_target_count": 4,
+  "allocation": {
+    "Scout": 2,
+    "Studio": 2
+  },
+  "creatives": [
+    {
+      "creative_id": "video-01-ig-skills",
+      "keyword": "GRAM",
+      "owner_bot": "Scout",
+      "target_post_date": "2026-12-29",
+      "status": "ready_to_wire",
+      "email_sequence_slot": "free_resource_only",
+      "resource_folder": "instagram-skills-gram",
+      "versions": [
+        {
+          "schema_type": "sidecar",
+          "creative_id": "video-01-ig-skills",
+          "keyword": "GRAM",
+          "platform_version": "IG-FB",
+          "file_paths": {
+            "video": "factory/video-01-ig-skills/out/video-01-ig-skills-IG-FB-DRAFT.mp4",
+            "cover": "factory/video-01-ig-skills/out/video-01-ig-skills-cover-real-frame-DRAFT.png",
+            "resource_folder": "instagram-skills-gram"
+          },
+          "status": "ready_to_wire",
+          "email_sequence_slot": "free_resource_only",
+          "owner_bot": "Scout",
+          "target_post_date": "2026-12-29"
+        },
+        {
+          "schema_type": "sidecar",
+          "creative_id": "video-01-ig-skills",
+          "keyword": "GRAM",
+          "platform_version": "TT-X-YT",
+          "file_paths": {
+            "video": "factory/video-01-ig-skills/out/video-01-ig-skills-TT-X-YT-DRAFT.mp4",
+            "cover": "factory/video-01-ig-skills/out/video-01-ig-skills-cover-real-frame-DRAFT.png",
+            "resource_folder": "instagram-skills-gram"
+          },
+          "status": "ready_to_wire",
+          "email_sequence_slot": "free_resource_only",
+          "owner_bot": "Scout",
+          "target_post_date": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "creative_id": "video-02-footprint",
+      "keyword": "FOOTPRINT",
+      "owner_bot": "Studio",
+      "target_post_date": "2026-12-29",
+      "status": "ready_to_wire",
+      "email_sequence_slot": "free_resource_only",
+      "resource_folder": "footprint-removal",
+      "versions": [
+        {
+          "schema_type": "sidecar",
+          "creative_id": "video-02-footprint",
+          "keyword": "FOOTPRINT",
+          "platform_version": "IG-FB",
+          "file_paths": {
+            "video": "factory/video-02-footprint/out/video-02-footprint-remix-IG-FB-DRAFT.mp4",
+            "cover": "factory/video-02-footprint/out/video-02-footprint-remix-cover-DRAFT.png",
+            "resource_folder": "footprint-removal"
+          },
+          "status": "ready_to_wire",
+          "email_sequence_slot": "free_resource_only",
+          "owner_bot": "Studio",
+          "target_post_date": "2026-12-29"
+        },
+        {
+          "schema_type": "sidecar",
+          "creative_id": "video-02-footprint",
+          "keyword": "FOOTPRINT",
+          "platform_version": "TT-X-YT",
+          "file_paths": {
+            "video": "factory/video-02-footprint/out/video-02-footprint-remix-TT-X-YT-DRAFT.mp4",
+            "cover": "factory/video-02-footprint/out/video-02-footprint-remix-cover-DRAFT.png",
+            "resource_folder": "footprint-removal"
+          },
+          "status": "ready_to_wire",
+          "email_sequence_slot": "free_resource_only",
+          "owner_bot": "Studio",
+          "target_post_date": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "creative_id": "video-03-effects",
+      "keyword": "EFFECTS",
+      "owner_bot": "Scout",
+      "target_post_date": "2026-12-29",
+      "status": "ready_to_wire",
+      "email_sequence_slot": "free_resource_only",
+      "resource_folder": "claude-effects-skill",
+      "versions": [
+        {
+          "schema_type": "sidecar",
+          "creative_id": "video-03-effects",
+          "keyword": "EFFECTS",
+          "platform_version": "IG-FB",
+          "file_paths": {
+            "video": "factory/video-03-effects/out/video-03-effects-remix-IG-FB-DRAFT.mp4",
+            "cover": "factory/video-03-effects/out/video-03-effects-remix-cover-DRAFT.png",
+            "resource_folder": "claude-effects-skill"
+          },
+          "status": "ready_to_wire",
+          "email_sequence_slot": "free_resource_only",
+          "owner_bot": "Scout",
+          "target_post_date": "2026-12-29"
+        },
+        {
+          "schema_type": "sidecar",
+          "creative_id": "video-03-effects",
+          "keyword": "EFFECTS",
+          "platform_version": "TT-X-YT",
+          "file_paths": {
+            "video": "factory/video-03-effects/out/video-03-effects-remix-TT-X-YT-DRAFT.mp4",
+            "cover": "factory/video-03-effects/out/video-03-effects-remix-cover-DRAFT.png",
+            "resource_folder": "claude-effects-skill"
+          },
+          "status": "ready_to_wire",
+          "email_sequence_slot": "free_resource_only",
+          "owner_bot": "Scout",
+          "target_post_date": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "creative_id": "video-04-connectors",
+      "keyword": "POST",
+      "owner_bot": "Studio",
+      "target_post_date": "2026-12-29",
+      "status": "ready_to_wire",
+      "email_sequence_slot": "free_resource_only",
+      "resource_folder": "claude-connectors-post",
+      "versions": [
+        {
+          "schema_type": "sidecar",
+          "creative_id": "video-04-connectors",
+          "keyword": "POST",
+          "platform_version": "IG-FB",
+          "file_paths": {
+            "video": "factory/video-04-connectors/out/video-04-connectors-remix-IG-FB-DRAFT.mp4",
+            "cover": "factory/video-04-connectors/out/video-04-connectors-remix-cover-DRAFT.png",
+            "resource_folder": "claude-connectors-post"
+          },
+          "status": "ready_to_wire",
+          "email_sequence_slot": "free_resource_only",
+          "owner_bot": "Studio",
+          "target_post_date": "2026-12-29"
+        },
+        {
+          "schema_type": "sidecar",
+          "creative_id": "video-04-connectors",
+          "keyword": "POST",
+          "platform_version": "TT-X-YT",
+          "file_paths": {
+            "video": "factory/video-04-connectors/out/video-04-connectors-remix-TT-X-YT-DRAFT.mp4",
+            "cover": "factory/video-04-connectors/out/video-04-connectors-remix-cover-DRAFT.png",
+            "resource_folder": "claude-connectors-post"
+          },
+          "status": "ready_to_wire",
+          "email_sequence_slot": "free_resource_only",
+          "owner_bot": "Studio",
+          "target_post_date": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}
