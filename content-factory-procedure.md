@@ -266,7 +266,7 @@ This doc turns that manual work into repeatable steps for an automated content f
 - **Inputs:** The keyword, the folder link, and the approved 5-part keyword delivery email format (Dec 24).
 - **Actions:**
   1. Write one email per keyword: subject, folder link, a 30-second quick-start prompt, a short bonus line, and one reply question.
-  2. Leave out the soft-sell line. Under the Keyword-Vote Pre-Sell Model (Dec 27), everyone gets the free resource right away, and only the top 2-3 keywords later get a separate 3-day sequence ending in the $29 pre-order.
+  2. Leave out the soft-sell line. Under the Keyword-Vote Pre-Sell Model (Dec 27), everyone gets the free resource right away, and only the keywords Ken manually picks from the daily morning report later get a separate 3-day sequence ending in the $29 pre-order.
   3. Mark links as placeholders until the folder is published.
   4. Keep funnel roles straight: Instagram/Facebook keyword comment goes to a ManyChat DM and email capture; TikTok, X and YouTube Shorts go to the Beacons email signup; MailerLite sends the email. Beacons is only the bio page.
 - **Outputs:** `<KEYWORD>-delivery-email-DRAFT.md` for GRAM, FOOTPRINT, EFFECTS and POST, plus delivery notes.
@@ -329,7 +329,7 @@ Both skills are currently saved on Personal Brand and should be moved to the sha
 - **Scout and Studio — shared Grok Bot worker pool (Stages 1 through 6):**
   - Not fixed-role bots. Both Scout and Studio execute the full Grok Bot pipeline: sourcing and demand ranking (Stage 1), original remix scripting via `personal-brand-remix-script` (Stage 2), 50/50 split-screen rendering and dual platform versions via `split-screen-video-factory` (Stages 3 and 4), free resource folder generation (Stage 5), and delivery prep / future Ferryman posting after approval (Stage 6).
 - **Claude — backend worker (wiring and email mapping):**
-  - Owns the funnel backend wiring (Beacons/ManyChat -> Zapier -> Google Sheet -> MailerLite) and maps each keyword's free resource link and vote-triggered email sequence.
+  - Owns the funnel backend wiring (Beacons/ManyChat -> Zapier -> Google Sheet -> MailerLite), sends Ken the daily morning keyword-drop report, and wires the 3-day email sequence only for keywords Ken manually selects.
 - **Shared skills prerequisite:**
   - Move both `personal-brand-remix-script` and `split-screen-video-factory` from Personal Brand's bot-only skills to the shared skill library so both Scout and Studio can invoke them directly.
 - **Shared handoff point (GitHub):**
@@ -352,6 +352,14 @@ Scout, Studio, and Claude never message each other directly in real time. All co
 1. **Fixed `ready-to-wire/` directory:** Every finished day-prior batch from Scout or Studio lands in a fixed repo folder (for example, `ready-to-wire/YYYY-MM-DD/`).
 2. **Batch manifest file (`manifest.json`):** Each batch folder includes a manifest listing every creative, its target keyword, its free resource folder path, both platform file paths (`IG-FB` and `TT-X-YT`), and which email-sequence slot it belongs to.
 3. **Automated watch on Claude's side:** Claude's automation watches `ready-to-wire/` through a GitHub webhook or scheduled pull. As soon as a new manifest appears, Claude wires the batch into the backend — MailerLite email-sequence triggers, Beacons/Zapier keyword links, and related funnel plumbing — without any live bot-to-Claude messaging.
+
+### Winner Selection: Morning-Report Model (Temporary Plan)
+
+Instead of triggering the 3-day pre-order sequence automatically at a fixed vote threshold, winner selection runs on a manual daily review (**temporary plan, subject to change**):
+
+1. **Daily morning report from Claude:** Claude emails Ken each morning with a ranking of every active video, its keyword, and its total keyword drop count.
+2. **Manual pick by Ken:** Ken reviews the report and manually chooses which keywords proceed.
+3. **Selective 3-day email sequence:** Only the keywords Ken selects trigger the 3-day email sequence ending in the $29 pre-order. Every other keyword only delivers its free resource with no sales sequence.
 
 ## End-to-End Orchestration
 
