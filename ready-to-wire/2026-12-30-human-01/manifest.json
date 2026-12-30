@@ -14,7 +14,7 @@
       "keyword": "HUMAN",
       "owner_bot": "Scout",
       "target_post_date": "2026-12-30",
-      "status": "ready_to_wire",
+      "status": "wired",
       "email_sequence_slot": "free_resource_only",
       "resource_folder": "claude-humanizer-skill",
       "versions": [
@@ -28,7 +28,7 @@
             "cover": "content-factory/batch-2026-12-30/human-01/out/human-01-cover-DRAFT.png",
             "resource_folder": "claude-humanizer-skill"
           },
-          "status": "ready_to_wire",
+          "status": "wired",
           "email_sequence_slot": "free_resource_only",
           "owner_bot": "Scout",
           "target_post_date": "2026-12-30"
@@ -43,7 +43,7 @@
             "cover": "content-factory/batch-2026-12-30/human-01/out/human-01-cover-DRAFT.png",
             "resource_folder": "claude-humanizer-skill"
           },
-          "status": "ready_to_wire",
+          "status": "wired",
           "email_sequence_slot": "free_resource_only",
           "owner_bot": "Scout",
           "target_post_date": "2026-12-30"
