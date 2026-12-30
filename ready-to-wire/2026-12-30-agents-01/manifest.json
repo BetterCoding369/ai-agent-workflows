@@ -1,0 +1,54 @@
+{
+  "schema_type": "batch_manifest",
+  "batch_date": "2026-12-30",
+  "target_post_date": "2026-12-31",
+  "day_prior_cutoff_et": "18:00",
+  "daily_target_count": 1,
+  "allocation": {
+    "Scout": 1,
+    "Studio": 0
+  },
+  "creatives": [
+    {
+      "creative_id": "agents-01",
+      "keyword": "AGENTS",
+      "owner_bot": "Scout",
+      "target_post_date": "2026-12-31",
+      "status": "ready_to_wire",
+      "email_sequence_slot": "free_resource_only",
+      "resource_folder": "google-adk-agents-course",
+      "versions": [
+        {
+          "schema_type": "sidecar",
+          "creative_id": "agents-01",
+          "keyword": "AGENTS",
+          "platform_version": "IG-FB",
+          "file_paths": {
+            "video": "content-factory/batch-2026-12-30-v8/agents-01/out/agents-01-IG-FB-DRAFT.mp4",
+            "cover": "content-factory/batch-2026-12-30-v8/agents-01/out/agents-01-cover-DRAFT.png",
+            "resource_folder": "google-adk-agents-course"
+          },
+          "status": "ready_to_wire",
+          "email_sequence_slot": "free_resource_only",
+          "owner_bot": "Scout",
+          "target_post_date": "2026-12-31"
+        },
+        {
+          "schema_type": "sidecar",
+          "creative_id": "agents-01",
+          "keyword": "AGENTS",
+          "platform_version": "TT-X-YT",
+          "file_paths": {
+            "video": "content-factory/batch-2026-12-30-v8/agents-01/out/agents-01-TT-X-YT-DRAFT.mp4",
+            "cover": "content-factory/batch-2026-12-30-v8/agents-01/out/agents-01-cover-DRAFT.png",
+            "resource_folder": "google-adk-agents-course"
+          },
+          "status": "ready_to_wire",
+          "email_sequence_slot": "free_resource_only",
+          "owner_bot": "Scout",
+          "target_post_date": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}
