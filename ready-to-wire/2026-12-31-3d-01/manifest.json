@@ -14,7 +14,7 @@
       "keyword": "3D",
       "owner_bot": "Scout",
       "target_post_date": "2027-01-01",
-      "status": "ready_to_wire",
+      "status": "wired",
       "email_sequence_slot": "free_resource_only",
       "resource_folder": "claude-3d-worlds-5-free-tools",
       "versions": [
@@ -28,7 +28,7 @@
             "cover": "content-factory/batch-2026-12-31-avatar/3d-01/out/3d-01-cover-DRAFT.png",
             "resource_folder": "claude-3d-worlds-5-free-tools"
           },
-          "status": "ready_to_wire",
+          "status": "wired",
           "email_sequence_slot": "free_resource_only",
           "owner_bot": "Scout",
           "target_post_date": "2027-01-01"
@@ -43,7 +43,7 @@
             "cover": "content-factory/batch-2026-12-31-avatar/3d-01/out/3d-01-cover-DRAFT.png",
             "resource_folder": "claude-3d-worlds-5-free-tools"
           },
-          "status": "ready_to_wire",
+          "status": "wired",
           "email_sequence_slot": "free_resource_only",
           "owner_bot": "Scout",
           "target_post_date": "2027-01-01"
