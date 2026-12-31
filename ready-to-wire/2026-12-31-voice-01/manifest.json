@@ -1,0 +1,54 @@
+{
+  "schema_type": "batch_manifest",
+  "batch_date": "2026-12-31",
+  "target_post_date": "2026-12-31",
+  "day_prior_cutoff_et": "18:00",
+  "daily_target_count": 1,
+  "allocation": {
+    "Scout": 0,
+    "Studio": 1
+  },
+  "creatives": [
+    {
+      "creative_id": "voice-01",
+      "keyword": "VOICE",
+      "owner_bot": "Studio",
+      "target_post_date": "2026-12-31",
+      "status": "ready_to_wire",
+      "email_sequence_slot": "free_resource_only",
+      "resource_folder": "nvidia-personaplex-voice-guide",
+      "versions": [
+        {
+          "schema_type": "sidecar",
+          "creative_id": "voice-01",
+          "keyword": "VOICE",
+          "platform_version": "IG-FB",
+          "file_paths": {
+            "video": "content-factory/batch-2026-12-31-v8/voice-01/out/voice-01-IG-FB-DRAFT.mp4",
+            "cover": "content-factory/batch-2026-12-31-v8/voice-01/out/voice-01-cover-DRAFT.png",
+            "resource_folder": "nvidia-personaplex-voice-guide"
+          },
+          "status": "ready_to_wire",
+          "email_sequence_slot": "free_resource_only",
+          "owner_bot": "Studio",
+          "target_post_date": "2026-12-31"
+        },
+        {
+          "schema_type": "sidecar",
+          "creative_id": "voice-01",
+          "keyword": "VOICE",
+          "platform_version": "TT-X-YT",
+          "file_paths": {
+            "video": "content-factory/batch-2026-12-31-v8/voice-01/out/voice-01-TT-X-YT-DRAFT.mp4",
+            "cover": "content-factory/batch-2026-12-31-v8/voice-01/out/voice-01-cover-DRAFT.png",
+            "resource_folder": "nvidia-personaplex-voice-guide"
+          },
+          "status": "ready_to_wire",
+          "email_sequence_slot": "free_resource_only",
+          "owner_bot": "Studio",
+          "target_post_date": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}
