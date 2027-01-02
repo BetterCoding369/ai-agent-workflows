@@ -1,104 +1,63 @@
-# 11 Free AI Skills for Your Instagram
+# Instagram Agent Skill: 13 Free Helpers for Your Instagram
 
 **From the video: "Comment GRAM"** · [Back to all resources](../README.md)
 
-Eleven small instruction files ("skills") that turn Claude into a helper for the everyday jobs of running an Instagram account: finding ideas, writing Reels and captions, planning carousels and Stories, tightening your profile, planning your week, and drafting comments, replies, and DMs. Each skill does one job, and they all write in **your** voice once you've set up a short voice profile.
+Your free guide with the link to the tool and the easy setup steps.
 
-They're free, need no Instagram password, and work in Claude Code or in a normal Claude chat. **You stay in control:** the skills write drafts, and you post, comment, and reply yourself.
+**instagram-agent-skill** is a free set of 13 helpers ("skills") for Claude. Each helper does one Instagram job: learning how you write, finding posts that are doing well, planning your week, writing Reel scripts, captions, comments, replies and messages, and checking drafts for lines that sound like a robot. The helpers write drafts. You decide what gets posted.
 
----
+- Tool link: https://github.com/Jakeschincariol/instagram-agent-skill
+- Free, open source (MIT license), no signup.
 
-## The 11 skills
+## The 13 helpers
 
-- **`gram-voice`**: learns how you write from 3 to 5 of your own captions or scripts, so the other skills sound like you.
-- **`gram-ideas`**: breaks down Reels in your niche that you share (their hooks and structure) and turns the patterns into original ideas and a script.
-- **`gram-reel`**: turns one idea into a Reel script with 3 hook options, on-screen text, and a timed beat sheet.
-- **`gram-caption`**: writes a caption, or checks yours, including whether the first line gets cut off before "more".
-- **`gram-carousel`**: plans a swipe post slide by slide, starting with a cover that earns the swipe.
-- **`gram-story`**: plans a day of Stories and picks the sticker (poll, question, quiz) for each frame.
-- **`gram-profile`**: reviews your name field, bio, link, and highlights, then rewrites your bio, biggest fix first.
-- **`gram-plan`**: plans your week: what to post, which format, which day, and who each post is for.
-- **`gram-comment`**: drafts specific comments for other people's posts, never generic praise.
-- **`gram-reply`**: sorts the comments on your post (keyword requests, questions, leads, spam) and drafts replies in that order.
-- **`gram-dm`**: drafts DMs, such as sending a free resource after a keyword comment, a collab pitch, or a follow-up.
+- **/ig-reel**: turns one idea into a Reel script, with three hooks to pick from, on-screen text and a timed plan.
+- **/ig-viral**: finds posts that are doing well in your niche and ranks them by how far each beat its own account.
+- **/ig-caption**: writes your caption and shows the part people see before they tap "more".
+- **/ig-carousel**: plans swipe posts, starting with the cover.
+- **/ig-story**: plans a day of Stories and which sticker to use.
+- **/ig-profile**: scores your profile out of 100 and rewrites the parts that lost points.
+- **/ig-plan**: plans your week: what to post, which kind of post, and when.
+- **/ig-human**: finds lines that sound like a robot wrote them and helps you fix them.
+- **/ig-comment**: writes comments for other people's posts.
+- **/ig-reply**: sorts the comments on your post and writes replies.
+- **/ig-dm**: writes messages, like sending a free guide after a keyword comment.
+- **/ig-repurpose**: turns one video, podcast or newsletter into a week of posts.
+- **/ig-audit**: looks back at posts you already made and shows which ones did best.
 
----
+## Easy setup steps
 
-## Fastest way to set it up (let Claude Code do it)
+### Option 1: let Claude install it
 
-Download this folder, open Claude Code in it, and paste:
-
-```text
-Install the 11 Instagram skills in ./skills by copying each gram-* folder into ~/.claude/skills/. Then list the installed gram- skills and tell me which one to start with.
-```
-
-Then start with your voice:
+Paste this into Claude:
 
 ```text
-/gram-voice Here are three captions I wrote: [paste them]. I make content for [who].
+https://github.com/Jakeschincariol/instagram-agent-skill
+
+Install this skill, then confirm /ig-reel works.
 ```
 
----
-
-## Manual setup
-
-### Claude Code
-
-1. Download this folder (or the repo) and unzip it.
-2. Copy every `gram-*` folder inside `skills/` into your skills folder:
-   - For all your projects: `~/.claude/skills/`
-   - For one project only: `.claude/skills/` inside that project
-3. Restart Claude Code. Type `/` and you should see the `gram-` skills.
-
-On Mac or Linux, from inside this folder:
+### Option 2: Claude Code, by hand
 
 ```bash
-mkdir -p ~/.claude/skills
-cp -r skills/gram-* ~/.claude/skills/
+git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
+cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/
 ```
 
-### Claude chat (no Claude Code)
+Restart Claude Code. Type `/` and you should see the `ig-` helpers.
 
-1. Zip one skill folder, for example `skills/gram-reel` (the zip must contain the folder with its `SKILL.md`).
-2. In Claude, open **Plugins**, click **Add**, choose **Upload plugin**, and upload the zip. (If your sidebar still shows **Customize**, use **Customize > Skills > + Create skill > Upload a skill**.) Skills need **Code execution and file creation** turned on in Settings.
-3. Repeat for the skills you want, or simply paste a skill's `SKILL.md` text at the top of a chat and then write your request.
+### Option 3: Claude chat, no Claude Code
 
-Source for these steps: [Use skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude) and [Claude Code skills](https://code.claude.com/docs/en/skills).
+Paste any one helper's `SKILL.md` text at the top of a chat, then write your request.
 
----
+## Start with your voice
 
-## 3 starter prompts
+The helpers read a short file about how you write. Copy `templates/voice.md` to `~/.claude/instagram/voice.md` and fill it in, or send Claude three of your own reels or captions and say "write my voice.md from these".
 
-1. **Find your next Reel**
-   ```text
-   /gram-ideas My niche is [niche], for [who]. Here are Reels in my niche that did well: [paste links, transcripts, or on-screen text]. Break down their hooks and structure, then give me 5 original ideas and script the best one in my voice.
-   ```
+## 3 starter requests
 
-2. **Script a Reel**
-   ```text
-   /gram-reel Idea: [your idea in one line]. Audience: [who]. Give me 3 hooks, the script, on-screen text, and a 30-second beat sheet.
-   ```
+1. `/ig-viral My niche is [your niche]. Find the posts doing well right now.`
+2. `/ig-reel Idea: [your idea]. Give me three hooks and the script.`
+3. `/ig-human Check this draft: [paste your caption or script].`
 
-3. **Plan the week**
-   ```text
-   /gram-plan My goal this week is [goal]. I can make [number] posts. Topics I want to cover: [topics]. Plan my week.
-   ```
-
----
-
-## Good to know
-
-- **Drafts, not autopilot.** These skills don't connect to your Instagram account and don't post, comment, follow, or DM for you. Automated actions like that can break Instagram's rules and put an account at risk.
-- **No password.** Never give any AI tool your Instagram password.
-- **No made-up numbers.** The skills are told to leave out stats you didn't provide.
-- **Original ideas.** `gram-ideas` borrows structure from Reels that worked, not their wording.
-
-## Templates
-
-- [`templates/voice.md`](./templates/voice.md): fill in your voice yourself if you prefer.
-- [`templates/week-plan.md`](./templates/week-plan.md): a blank weekly plan.
-- [`skills/gram-reel/references/hook-formulas.md`](./skills/gram-reel/references/hook-formulas.md): 21 hook formulas.
-
----
-
-Want more AI workflows like this? Get my free [1-Page AI Guide](https://beacons.ai/kennethyoungbuilds).
+Setup steps follow the tool's own README: https://github.com/Jakeschincariol/instagram-agent-skill
